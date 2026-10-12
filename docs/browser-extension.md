@@ -1,7 +1,7 @@
 # Browser extension: install, deploy, and use
 
 The semaje extension brings open-source speech recognition and synthesis to any
-web page, in 1,600+ languages, using **your own semaje server**. Audio never
+web page, in 1,600+ languages, using **your own [semaje](https://github.com/semajehq/semaje) server**. Audio never
 goes to a third party.
 
 | What | How |
@@ -20,14 +20,17 @@ Supported browsers: **Chrome, Edge, Brave, Opera, Vivaldi, Arc** (Chromium 116+)
 
 ## 1. Build the packages
 
-From the repository root:
-
 ```bash
+git clone https://github.com/semajehq/semaje-extension
+cd semaje-extension
 npm install
-npm run ext:build
+npm run build
 ```
 
-Output in `services/extension/dist/`:
+Prebuilt packages for every browser are attached to each
+[GitHub release](https://github.com/semajehq/semaje-extension/releases).
+
+Output in `dist/`:
 
 | Folder (load unpacked) | Zip (store upload) | For |
 |---|---|---|
@@ -44,7 +47,7 @@ resolves, content scripts are classic scripts) and fails loudly if not.
 a URL and the browser grants access up front:
 
 ```bash
-node services/extension/scripts/build.mjs --server https://semaje.example.com
+npm run build -- --server https://semaje.example.com
 ```
 
 ---
@@ -55,26 +58,26 @@ node services/extension/scripts/build.mjs --server https://semaje.example.com
 
 1. Open `chrome://extensions` (`brave://extensions`, `opera://extensions`, `vivaldi://extensions`).
 2. Turn on **Developer mode** (top right).
-3. **Load unpacked** → select `services/extension/dist/chrome`.
+3. **Load unpacked** → select `dist/chrome`.
 4. Pin semaje from the puzzle-piece menu.
 
 ### Microsoft Edge
 
 1. `edge://extensions` → enable **Developer mode** (left sidebar).
-2. **Load unpacked** → `services/extension/dist/edge`.
+2. **Load unpacked** → `dist/edge`.
 
 ### Firefox
 
 Temporary (until restart), for testing:
 
 1. `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…**
-2. Pick `services/extension/dist/firefox/manifest.json`.
+2. Pick `dist/firefox/manifest.json`.
 
 Permanent install needs a Mozilla signature, even for private use. Sign it as
 an unlisted add-on (free, automated, minutes):
 
 ```bash
-npx web-ext sign --source-dir services/extension/dist/firefox \
+npx web-ext sign --source-dir dist/firefox \
   --channel unlisted --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
 ```
 
@@ -87,7 +90,7 @@ Safari extensions ship inside a Mac app. You need Xcode.
 
 ```bash
 xcodebuild -runFirstLaunch            # once per Xcode install
-xcrun safari-web-extension-converter services/extension/dist/safari \
+xcrun safari-web-extension-converter dist/safari \
   --project-location build/safari --app-name semaje \
   --bundle-identifier app.semaje.extension --swift --no-open
 open build/safari/semaje/semaje.xcodeproj
@@ -191,7 +194,7 @@ working semaje with no setup.
 }
 ```
 
-Schema: `services/extension/managed_schema.json`. With `lockSettings: true`,
+Schema: `managed_schema.json`. With `lockSettings: true`,
 users see *managed by your organization* and cannot change those fields.
 
 macOS (Jamf/MDM) plist domain `com.google.Chrome.extensions.<extension-id>`,
@@ -248,4 +251,4 @@ storage is not available in Safari; users enter the server URL once.
 
 Developers: the background logs `[semaje] background ready · host=… · tab-audio=…`
 at startup (inspect the service worker / background page), and
-`npm run test:extension:e2e` runs the full extension in real Chrome and Firefox.
+`npm run test:e2e` runs the full extension in real Chrome and Firefox.

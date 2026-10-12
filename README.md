@@ -1,17 +1,24 @@
-# services/extension — semaje browser extension
+# semaje-extension
 
 Dictation into any field, live tab captions, transcription of any page media or
 file, and read-aloud, in 1,600+ languages, against your own semaje server.
 One source tree builds for Chrome, Edge, Brave, Opera, Vivaldi, Arc, Firefox,
 and Safari. Vanilla JS, no bundler, no runtime dependencies.
 
-**Install, publish, and enterprise rollout:** [docs/browser-extension.md](../../docs/browser-extension.md).
+Needs a [semaje](https://github.com/semajehq/semaje) server (it talks only to
+the server's HTTP API: `/api/*` and `/ws`).
+
+**Install, publish, and enterprise rollout:** [docs/browser-extension.md](docs/browser-extension.md).
 
 ```bash
-npm run ext:build                 # dist/<browser>/ + reproducible zips (lints every package)
+npm install
+npm run build                     # dist/<browser>/ + reproducible zips (lints every package)
 npm test                          # gate tests incl. content scripts in jsdom, host lifecycle, manifests
-npm run test:extension:e2e        # the built extension in real Chrome + Firefox (fake mic, mock server)
+npm run test:e2e                  # the built extension in real Chrome + Firefox (fake mic, mock server)
 ```
+
+Tagging `vX.Y.Z` builds every browser package and attaches the zips to a GitHub
+release.
 
 ## Architecture
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Build the semaje extension for every browser:
-//   node services/extension/scripts/build.mjs [--target chrome,firefox] [--server https://semaje.corp]
-// Output: services/extension/dist/<target>/ (load unpacked) + dist/semaje-<target>-<version>.zip (store upload).
+//   npm run build [-- --target chrome,firefox] [-- --server https://semaje.corp]
+// Output: dist/<target>/ (load unpacked) + dist/semaje-<target>-<version>.zip (store upload).
 // No dependencies: icons are rasterized and zips are written with node:zlib. Builds are
 // byte-reproducible (fixed timestamps, sorted entries) so a zip hash identifies a release.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -12,7 +12,6 @@ import { renderIcon } from './icons.mjs'
 import { zipFiles } from './zip.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const REPO = resolve(ROOT, '../..')
 
 export function lintPackage(dir, manifest) {
   const problems = []
@@ -70,7 +69,7 @@ export function build({ targets = TARGETS, serverOrigins = [], outDir = join(ROO
     for (const size of [16, 32, 48, 128]) writeFileSync(join(dir, 'icons', `icon-${size}.png`), renderIcon(size))
     const manifest = buildManifest(target, { version, serverOrigins })
     if (manifest.storage?.managed_schema) cpSync(join(ROOT, 'managed_schema.json'), join(dir, 'managed_schema.json'))
-    if (existsSync(join(REPO, 'LICENSE'))) cpSync(join(REPO, 'LICENSE'), join(dir, 'LICENSE'))
+    if (existsSync(join(ROOT, 'LICENSE'))) cpSync(join(ROOT, 'LICENSE'), join(dir, 'LICENSE'))
     writeFileSync(join(dir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 
     const problems = lintPackage(dir, manifest)

@@ -3,7 +3,7 @@
 // against a mock semaje server (HTTP + realtime WebSocket). The browser's fake
 // microphone stands in for a person speaking.
 //
-//   npm run test:extension:e2e                       # chrome + firefox (whichever are installed)
+//   npm run test:e2e                                 # chrome + firefox (whichever are installed)
 //   node .../browser.e2e.mjs --browser firefox       # one browser
 //   CHROME_PATH=... FIREFOX_PATH=...                 # override binaries
 //
@@ -154,7 +154,8 @@ try {
     control = watch(await findPage(`${EXT}/src/options/options.html`))
     console.log('✓ welcome page opened on install')
   } else {
-    control = await openExtPage('src/popup/popup.html')
+    // host.html outside offscreen/window mode is inert: no network calls, no capture.
+    control = await openExtPage('src/host/host.html?mode=control')
   }
   const act = (action, extra = {}) => control.evaluate((a, e) => chrome.runtime.sendMessage({ kind: 'ui:action', action: a, ...e }), action, extra)
   await control.evaluate(base => chrome.storage.local.set({ apiBase: base, apiKey: '' }), BASE)
@@ -207,7 +208,8 @@ try {
   assert.deepEqual({ text: seen.tts[0].text, language: seen.tts[0].language }, { text: 'Habari ya asubuhi', language: 'sw' })
   console.log(`✓ read aloud: /api/tts called and audio played by the ${status.hostMode} host`)
 
-  const benign = e => /favicon|ERR_FILE_NOT_FOUND/.test(e)
+  // The default server URL is only contacted before the test configures the mock server.
+  const benign = e => /favicon|ERR_FILE_NOT_FOUND|localhost:3001/.test(e)
   const real = errors.filter(e => !benign(e))
   assert.deepEqual(real, [], `extension logged errors:\n${real.join('\n')}`)
   console.log('✓ no errors in any extension context')

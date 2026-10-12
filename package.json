@@ -1,7 +1,23 @@
 {
-  "name": "@semaje/extension",
+  "name": "semaje-extension",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "semaje browser extension (Chrome, Edge, Brave, Opera, Vivaldi, Firefox, Safari)"
+  "description": "semaje browser extension: dictation, live captions, transcription, and read-aloud in 1,600+ languages (Chrome, Edge, Brave, Opera, Vivaldi, Arc, Firefox, Safari)",
+  "repository": "github:semajehq/semaje-extension",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:e2e": "node tests/e2e/browser.e2e.mjs --browser chrome && node tests/e2e/browser.e2e.mjs --browser firefox",
+    "lint:firefox": "npm run build -- --target firefox && npx --yes web-ext@8 lint --source-dir dist/firefox --self-hosted"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.1",
+    "puppeteer-core": "^24.43.1",
+    "tsx": "^4.19.0",
+    "ws": "^8.18.0"
+  }
 }

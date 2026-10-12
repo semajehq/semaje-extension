@@ -1,4 +1,4 @@
-// Realtime session over the server's /ws protocol (services/realtime/contract.md).
+// Realtime session over the semaje server's /ws protocol (contract: services/realtime/contract.md in semajehq/semaje).
 // Transport-agnostic: give it a WebSocket constructor and audio chunks.
 
 export class RealtimeSession {
