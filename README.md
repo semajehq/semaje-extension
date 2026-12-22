@@ -1,7 +1,8 @@
 # semaje-extension
 
 Dictation into any field, live tab captions, transcription of any page media or
-file, and read-aloud, in 1,600+ languages, against your own semaje server.
+file, and read-aloud, in the languages your semaje server routes (1,674 by default;
+accuracy is measured for a handful, see the server's docs/languages.md), against your own semaje server.
 One source tree builds for Chrome, Edge, Brave, Opera, Vivaldi, Arc, Firefox,
 and Safari. Vanilla JS, no bundler, no runtime dependencies.
 

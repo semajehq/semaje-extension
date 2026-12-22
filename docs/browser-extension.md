@@ -1,7 +1,7 @@
 # Browser extension: install, deploy, and use
 
 The semaje extension brings open-source speech recognition and synthesis to any
-web page, in 1,600+ languages, using **your own [semaje](https://github.com/semajehq/semaje) server**. Audio never
+web page, in the languages your server routes (accuracy varies by language), using **your own [semaje](https://github.com/semajehq/semaje) server**. Audio never
 goes to a third party.
 
 | What | How |
