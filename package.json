@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "description": "semaje browser extension: dictation, live captions, transcription, and read-aloud in 1,600+ languages (Chrome, Edge, Brave, Opera, Vivaldi, Arc, Firefox, Safari)",
+  "description": "semaje browser extension: dictation, live captions, transcription, and read-aloud in the languages your semaje server routes (Chrome, Edge, Brave, Opera, Vivaldi, Arc, Firefox, Safari)",
   "repository": "github:semajehq/semaje-extension",
   "engines": {
     "node": ">=22"
